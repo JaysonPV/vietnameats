@@ -1,0 +1,470 @@
+/* Styles des pages reconstituées, dans la charte de l'accueil d'origine (jaune, vert, rouge). */
+
+:root {
+    --primary-yellow: #FFD700;
+    --primary-green: #228B22;
+    --primary-red: #FF4500;
+    --primary-white: #FFFFFF;
+    --primary-black: #2F4F4F;
+    --secondary-gray: #E0E0E0;
+    --rouge-texte: #C73500;
+    --ombre-carte: 0 4px 12px rgba(47, 79, 79, 0.12);
+}
+
+/* Bandeau de titre, sur le modèle du bandeau d'accueil */
+.bandeau-page {
+    background-color: var(--primary-yellow);
+    text-align: center;
+    padding: 36px 16px;
+}
+
+.bandeau-page h1 {
+    margin: 0;
+    font-size: 2.2em;
+    color: var(--primary-black);
+}
+
+.bandeau-page p {
+    margin: 10px 0 0;
+    font-size: 1.1em;
+}
+
+.contenu-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+}
+
+.titre-section {
+    color: var(--primary-green);
+    font-size: 1.5em;
+    margin-bottom: 16px;
+}
+
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.bouton--rouge {
+    background-color: var(--primary-red);
+    color: var(--primary-white);
+}
+
+.bouton--jaune {
+    background-color: var(--primary-yellow);
+    color: var(--primary-black);
+}
+
+.bouton--rouge:hover,
+.bouton--jaune:hover {
+    background-color: var(--primary-green);
+    color: var(--primary-white);
+}
+
+.bouton--discret {
+    background: none;
+    color: var(--primary-black);
+    padding: 6px 10px;
+}
+
+.bouton--discret:hover {
+    color: var(--primary-red);
+}
+
+.prix {
+    color: var(--rouge-texte);
+    font-weight: bold;
+}
+
+.message {
+    padding: 12px 16px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.message--succes {
+    background-color: #E6F4E6;
+    border-left: 5px solid var(--primary-green);
+}
+
+.message--erreur {
+    background-color: #FFECE5;
+    border-left: 5px solid var(--primary-red);
+}
+
+/* Liste des plats */
+.grille-plats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+}
+
+.plat {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--secondary-gray);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--primary-white);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.plat:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--ombre-carte);
+    color: inherit;
+}
+
+.plat img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.plat__corps {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+}
+
+.plat__nom {
+    margin: 0;
+    font-size: 1.25em;
+    font-weight: bold;
+}
+
+.plat__description {
+    margin: 0;
+    flex: 1;
+    font-size: 0.95em;
+}
+
+.plat__pied {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.plat__voir {
+    color: var(--primary-green);
+    font-weight: bold;
+}
+
+/* Fiche d'un plat */
+.fiche-plat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+
+.fiche-plat__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: var(--ombre-carte);
+}
+
+.fiche-plat__categorie {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background-color: var(--primary-green);
+    color: var(--primary-white);
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.fiche-plat h1 {
+    margin: 12px 0;
+    font-size: 2.4em;
+}
+
+.fiche-plat__prix {
+    font-size: 1.8em;
+    margin: 16px 0 4px;
+}
+
+.fiche-plat__stock {
+    color: var(--primary-green);
+    font-weight: bold;
+}
+
+.ajout-panier {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #FFF9D6;
+}
+
+.ajout-panier label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.ajout-panier input {
+    width: 90px;
+    padding: 8px;
+    border: 1px solid #CCC;
+    border-radius: 5px;
+}
+
+/* Panier */
+.panier {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.ligne-panier {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) auto auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--secondary-gray);
+}
+
+.ligne-panier img {
+    width: 90px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.ligne-panier__nom {
+    margin: 0;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.quantite {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.quantite form {
+    margin: 0;
+}
+
+.quantite__bouton {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--secondary-gray);
+    border-radius: 50%;
+    background: var(--primary-white);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.quantite__bouton:hover {
+    background-color: var(--primary-yellow);
+}
+
+.quantite__valeur {
+    min-width: 28px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.recapitulatif {
+    padding: 24px;
+    border-radius: 8px;
+    background-color: #FFF9D6;
+    border-top: 5px solid var(--primary-green);
+}
+
+.recapitulatif h2 {
+    font-size: 1.3em;
+    color: var(--primary-green);
+}
+
+.recapitulatif__ligne {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 0;
+}
+
+.recapitulatif__total {
+    display: flex;
+    justify-content: space-between;
+    margin: 16px 0;
+    padding-top: 12px;
+    border-top: 2px solid var(--primary-black);
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.recapitulatif .bouton {
+    width: 100%;
+    justify-content: center;
+}
+
+.panier-vide {
+    text-align: center;
+    padding: 40px 0;
+}
+
+/* Formulaire de commande */
+.formulaire-commande fieldset {
+    margin-bottom: 28px;
+}
+
+.formulaire-commande legend {
+    color: var(--primary-green);
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+.champs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+}
+
+.champ--large {
+    grid-column: 1 / -1;
+}
+
+.champ label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.champ input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #BBB;
+    border-radius: 5px;
+}
+
+.champ input:focus {
+    outline: 3px solid var(--primary-yellow);
+    border-color: var(--primary-green);
+}
+
+.champ--erreur input {
+    border-color: var(--primary-red);
+}
+
+.champ__erreur {
+    color: var(--rouge-texte);
+    font-size: 0.9em;
+}
+
+.case-livraison {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-weight: bold;
+}
+
+/* Paiement */
+.adresse-livraison {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.paiement-securise {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 24px;
+    padding: 16px;
+    border: 1px dashed var(--primary-green);
+    border-radius: 8px;
+}
+
+.paiement-securise i {
+    color: var(--primary-green);
+}
+
+/* Retour de paiement */
+.retour {
+    max-width: 620px;
+    margin: 60px auto;
+    padding: 40px 32px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: var(--ombre-carte);
+    border-top: 8px solid var(--retour-couleur);
+}
+
+.retour i {
+    font-size: 4em;
+    color: var(--retour-couleur);
+}
+
+.retour h1 {
+    margin: 20px 0 12px;
+}
+
+.retour__reference {
+    font-family: monospace;
+    color: #555;
+}
+
+.retour--accepte { --retour-couleur: var(--primary-green); }
+.retour--annule { --retour-couleur: var(--primary-black); }
+.retour--refuse { --retour-couleur: var(--primary-red); }
+.retour--attente { --retour-couleur: #D4A900; }
+
+/* Actualité */
+.actualite {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.actualite img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.actualite__date {
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    .fiche-plat,
+    .panier,
+    .champs {
+        grid-template-columns: 1fr;
+    }
+
+    .ligne-panier {
+        grid-template-columns: 70px minmax(0, 1fr);
+    }
+
+    .ligne-panier img {
+        width: 70px;
+        height: 56px;
+    }
+}
