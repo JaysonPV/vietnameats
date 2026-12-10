@@ -20,7 +20,7 @@ Il me restait :
 - le dump de la base (structure des tables, catalogue et actualités) ;
 - la page d'accueil, conservée par l'archive web (août 2024), qui donne la charte graphique.
 
-Pour pouvoir montrer le projet, je l'ai remis en route avec l'aide de Claude Code (assistant de programmation).
+Pour pouvoir montrer le projet, je l'ai remis en route avec l'aide de Claude Code.
 Il n'y a donc pas d'historique de développement à montrer : un seul commit, et ce fichier pour le dire.
 
 ## Ce qui est d'origine, ce qui a été refait
